@@ -1,0 +1,120 @@
+{
+  "info": {
+    "name": "Predictive Device Maintenance API",
+    "description": "Test requests for the Spring Boot backend. Set baseUrl and run the requests in order.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "deviceId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1. Status",
+      "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/status", "host": ["{{baseUrl}}"], "path": ["status"] } }
+    },
+    {
+      "name": "2. Create device",
+      "event": [
+        {
+          "listen": "test",
+          "script": { "exec": ["const body = pm.response.json();", "pm.collectionVariables.set('deviceId', body.id);"] }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deviceName\": \"LAB-LAPTOP-01\",\n  \"hostname\": \"lab-lt-01\",\n  \"deviceType\": \"LAPTOP\",\n  \"manufacturer\": \"Dell\",\n  \"model\": \"Latitude 5440\",\n  \"serialNumber\": \"DL-5440-1001\",\n  \"location\": \"Computer Lab A\",\n  \"ownerName\": \"Nimal Perera\",\n  \"osVersion\": \"Windows 11 Pro\",\n  \"status\": \"ACTIVE\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/devices", "host": ["{{baseUrl}}"], "path": ["devices"] }
+      }
+    },
+    {
+      "name": "3. List devices",
+      "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/devices", "host": ["{{baseUrl}}"], "path": ["devices"] } }
+    },
+    {
+      "name": "4. Add reading",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cpuUsage\": 81,\n  \"ramUsage\": 84,\n  \"diskUsage\": 91,\n  \"temperature\": 74\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/devices/{{deviceId}}/readings",
+          "host": ["{{baseUrl}}"],
+          "path": ["devices", "{{deviceId}}", "readings"]
+        }
+      }
+    },
+    {
+      "name": "5. Reading history",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/devices/{{deviceId}}/readings",
+          "host": ["{{baseUrl}}"],
+          "path": ["devices", "{{deviceId}}", "readings"]
+        }
+      }
+    },
+    {
+      "name": "6. Get prediction",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/predictions/{{deviceId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["predictions", "{{deviceId}}"]
+        }
+      }
+    },
+    {
+      "name": "7. Create service request",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"issueTitle\": \"Fan noise and high temperature\",\n  \"issueDescription\": \"The desktop is hot and the fan is loud.\",\n  \"priority\": \"HIGH\",\n  \"status\": \"OPEN\",\n  \"reportedBy\": \"Nimal Perera\",\n  \"assignedTo\": \"IT Support\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/devices/{{deviceId}}/services",
+          "host": ["{{baseUrl}}"],
+          "path": ["devices", "{{deviceId}}", "services"]
+        }
+      }
+    },
+    {
+      "name": "8. List service requests",
+      "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/services", "host": ["{{baseUrl}}"], "path": ["services"] } }
+    },
+    {
+      "name": "9. Update service status",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"status\": \"IN_PROGRESS\" }" },
+        "url": {
+          "raw": "{{baseUrl}}/services/1/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["services", "1", "status"]
+        }
+      }
+    },
+    {
+      "name": "10. Dashboard stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/dashboard/stats", "host": ["{{baseUrl}}"], "path": ["dashboard", "stats"] }
+      }
+    }
+  ]
+}
