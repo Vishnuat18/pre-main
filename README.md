@@ -98,15 +98,47 @@ CREATE DATABASE predictive_maintenance
 
 The tables are created automatically by Hibernate when the backend starts.
 
-Default connection in `backend/src/main/resources/application.properties`:
+The backend reads the database connection from three environment variables:
+
+| Variable | Use | Local default |
+| --- | --- | --- |
+| `DB_URL` | MySQL address and database name | `jdbc:mysql://localhost:3306/predictive_maintenance?...` |
+| `DB_USERNAME` | MySQL user name | `root` |
+| `DB_PASSWORD` | MySQL password | `root` |
+
+`backend/src/main/resources/application.properties` holds only the local defaults. It has no real password. The file looks like this:
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/predictive_maintenance?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-spring.datasource.username=root
-spring.datasource.password=root
+spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/predictive_maintenance?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+spring.datasource.username=${DB_USERNAME:root}
+spring.datasource.password=${DB_PASSWORD:root}
 ```
 
-**Change the user name and the password to your own.**
+If your local MySQL user is `root` with password `root`, do nothing. The backend works with the defaults.
+
+If your user name or password is different, set the variables before you start the backend. Linux and macOS:
+
+```bash
+export DB_USERNAME=root
+export DB_PASSWORD=your-password
+# Optional: DB_URL='jdbc:mysql://localhost:3306/predictive_maintenance?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC'
+```
+
+Windows (Command Prompt):
+
+```bat
+set DB_USERNAME=root
+set DB_PASSWORD=your-password
+```
+
+Windows (PowerShell):
+
+```powershell
+$env:DB_USERNAME="root"
+$env:DB_PASSWORD="your-password"
+```
+
+Do not put a real password in `application.properties`, and do not commit it. Use environment variables on every computer and on a server.
 
 ---
 
@@ -312,7 +344,7 @@ Do not commit `.venv`, `node_modules`, `target` or `dist`. The `.gitignore` file
 ## 11. Confirm the backend works on your computer
 
 1. Start MySQL and create the database (section 3).
-2. Set your MySQL user name and password in `application.properties`.
+2. Set your MySQL user name and password in the `DB_USERNAME` and `DB_PASSWORD` environment variables (section 3). If your local MySQL uses `root` / `root`, you can skip this step.
 3. Build the backend:
 
    ```bash
@@ -381,8 +413,8 @@ The test settings are in `backend/src/test/resources/application.properties`. Th
 
 | Problem | Fix |
 | --- | --- |
-| `Communications link failure` | MySQL is not running, or the user name/password is wrong. |
-| `Access denied for user 'root'` | Change `spring.datasource.password` in `application.properties`. |
+| `Communications link failure` | MySQL is not running, or the `DB_URL`, `DB_USERNAME` or `DB_PASSWORD` values are wrong. |
+| `Access denied for user 'root'` | Set `DB_USERNAME` and `DB_PASSWORD` to your MySQL login, or change the defaults in `application.properties` for your computer only. |
 | Port 8080 already in use | Change `server.port`, and the proxy target in `vite.config.js`. |
 | Frontend says "Demo data" | Start the backend. Check `http://localhost:8080/api/status`. |
 | Prediction says `RULE BASED` | Check `python` and `../ai-model/predict.py` with the command in `application.properties`. |

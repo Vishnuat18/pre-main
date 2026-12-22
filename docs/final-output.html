@@ -665,7 +665,7 @@
           <h3 style="font-size:1rem;margin-bottom:10px">7. Run order</h3>
           <div class="steps" style="grid-template-columns:1fr">
             <div class="step"><b>1</b><h4>Database</h4><p>Start MySQL. Create <code>predictive_maintenance</code>, or let the connection URL create it.</p></div>
-            <div class="step"><b>2</b><h4>Backend</h4><p>Set your MySQL user and password in <code>application.properties</code>. Run <code>./mvnw spring-boot:run</code> (Windows: <code>mvnw.cmd spring-boot:run</code>).</p></div>
+            <div class="step"><b>2</b><h4>Backend</h4><p>Set <code>DB_USERNAME</code> and <code>DB_PASSWORD</code> if your MySQL login is not root / root. Run <code>./mvnw spring-boot:run</code> (Windows: <code>mvnw.cmd spring-boot:run</code>).</p></div>
             <div class="step"><b>3</b><h4>AI model</h4><p><code>pip install -r requirements.txt</code>, then <code>python train.py</code> once.</p></div>
             <div class="step"><b>4</b><h4>Frontend</h4><p><code>npm install</code> then <code>npm run dev</code>. Open <code>localhost:5173</code>.</p></div>
             <div class="step"><b>5</b><h4>Monitor</h4><p><code>python monitor.py --device-id 1 --interval 60</code></p></div>
